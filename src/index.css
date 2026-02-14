@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* City Tour Trincomalee - Luxury Travel Design System */
+/* All colors are HSL for theme consistency */
+
+@layer base {
+  :root {
+    /* Light Mode - Warm Luxury Theme */
+    --background: 40 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 40 15% 96%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Gold/Champagne Primary */
+    --primary: 38 70% 50%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Warm Sand Secondary */
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 220 20% 15%;
+
+    /* Muted Tones */
+    --muted: 40 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Deep Ocean Teal */
+    --accent: 185 45% 35%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 38 70% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Luxury Colors */
+    --gold: 38 70% 50%;
+    --gold-light: 40 60% 70%;
+    --gold-dark: 35 80% 35%;
+    --ocean: 185 45% 35%;
+    --ocean-light: 185 40% 55%;
+    --sand: 35 30% 85%;
+    --cream: 40 30% 95%;
+    --charcoal: 220 15% 20%;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 70% 50%) 0%, hsl(40 60% 70%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(185 45% 35%) 0%, hsl(200 50% 45%) 100%);
+    --gradient-luxury: linear-gradient(135deg, hsl(220 15% 15%) 0%, hsl(220 20% 25%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 20% 10% / 0.1);
+    --shadow-luxury: 0 10px 40px -10px hsl(38 70% 50% / 0.2);
+  }
+
+  .dark {
+    /* Dark Mode - Deep Luxury Theme */
+    --background: 220 20% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    /* Gold Primary (stays vibrant) */
+    --primary: 38 75% 55%;
+    --primary-foreground: 220 20% 8%;
+
+    /* Dark Secondary */
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    /* Muted Dark */
+    --muted: 220 15% 15%;
+    --muted-foreground: 40 10% 60%;
+
+    /* Accent - Ocean Teal */
+    --accent: 185 50% 45%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 38 75% 55%;
+
+    /* Dark Mode Luxury Colors */
+    --gold: 38 75% 55%;
+    --gold-light: 40 65% 65%;
+    --gold-dark: 35 85% 40%;
+    --ocean: 185 50% 45%;
+    --ocean-light: 185 45% 60%;
+    --sand: 35 20% 25%;
+    --cream: 40 20% 15%;
+    --charcoal: 220 15% 95%;
+
+    /* Dark Mode Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 75% 55%) 0%, hsl(40 65% 65%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(185 50% 45%) 0%, hsl(200 55% 50%) 100%);
+    --gradient-luxury: linear-gradient(135deg, hsl(220 20% 12%) 0%, hsl(220 18% 18%) 100%);
+
+    /* Dark Mode Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
+    --shadow-luxury: 0 10px 40px -10px hsl(38 75% 55% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Luxury Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Luxury Button Styles */
+  .btn-gold {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-all duration-300;
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-md border border-border/50;
+  }
+
+  .glass-dark {
+    @apply bg-card/90 backdrop-blur-lg border border-border/30;
+  }
+
+  /* Text Gradient */
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  /* Card Hover Effect */
+  .card-luxury {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-500;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-luxury:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-luxury);
+  }
+
+  /* Section Padding */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Container */
+  .container-luxury {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Underline Animation */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
